@@ -7,6 +7,8 @@ from fastapi import FastAPI
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.api.auth import router as auth_router
+from app.api.categories import router as categories_router
+from app.api.tasks import router as tasks_router
 from app.db.connection import application_engine, migrate
 
 
@@ -23,3 +25,5 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Планировщик задач", lifespan=lifespan)
 app.include_router(auth_router)
+app.include_router(categories_router)
+app.include_router(tasks_router)
