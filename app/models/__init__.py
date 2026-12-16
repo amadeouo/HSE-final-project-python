@@ -52,3 +52,12 @@ class Task(Base):
     due_date: Mapped[date | None]
     # NULL обозначает открытую задачу, число — длительность завершённой.
     actual_minutes: Mapped[int | None]
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+
+    access_hash: Mapped[str] = mapped_column(primary_key=True)
+    refresh_hash: Mapped[str] = mapped_column(unique=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    issued_at: Mapped[int]
