@@ -1,2 +1,5 @@
 fastapi==0.149.0
 uvicorn==0.54.0
+SQLAlchemy[asyncio]>=2.0.44,<3
+aiosqlite>=0.21,<1
+alembic>=1.17,<2
